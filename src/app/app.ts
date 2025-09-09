@@ -1,20 +1,18 @@
 import {ChangeDetectorRef, Component, signal, ViewChild} from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { DxDataGridComponent, DxLookupComponent, DxTabsComponent, DxTextBoxComponent } from 'devextreme-angular';
-import { DxiItemComponent, DxoDropDownOptionsComponent } from 'devextreme-angular/ui/nested';
+import {DxiItemComponent, DxoDropDownOptionsComponent} from 'devextreme-angular/ui/nested';
 import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   imports: [
-    RouterOutlet,
     DxTextBoxComponent,
     DxLookupComponent,
     DxoDropDownOptionsComponent,
     DxTabsComponent,
     DxiItemComponent,
     NgIf,
-    DxDataGridComponent
+    DxDataGridComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'
@@ -61,7 +59,6 @@ export class App {
         this.todos = [...json.slice(0, 100)];
         this.columns = ['userId', 'id', 'title', 'completed'];
 
-        // Update the grid immediately
         if (this.dataGrid) {
           this.dataGrid.instance.option('dataSource', this.todos);
           this.dataGrid.instance.refresh();
@@ -77,13 +74,16 @@ export class App {
         this.todos = [...json.slice(0, 50)];
         this.columns = ['userId', 'id', 'title', 'body'];
 
-        // Update the grid immediately
         if (this.dataGrid) {
           this.dataGrid.instance.option('dataSource', this.todos);
           this.dataGrid.instance.refresh();
         }
         this.cdr.detectChanges();
       });
+  }
+
+  handleCellClick(event: any): void {
+    console.log('Clicked cell value:', event.value);
   }
 
   toggleDataSource(): void {

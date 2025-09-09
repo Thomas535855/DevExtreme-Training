@@ -19,8 +19,12 @@
       [showBorders]="true"
       [paging]="{ pageSize: pageSize }"
       [filterRow]="{ visible: true }"
-      [sorting]="{ mode: 'multiple' }">
+      [sorting]="{ mode: 'multiple' }"
+      [selection]="{ mode: 'single', allowSelectAll: false, showCheckBoxesMode: 'none' }"
+      [focusedRowEnabled]="true"
+      (onCellClick)="handleCellClick($event)">
     </dx-data-grid>
+
   </div>
 
   <div *ngIf="selectedTabIndex === 1">
