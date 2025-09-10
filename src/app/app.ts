@@ -23,7 +23,7 @@ export class App {
   // Lookup
   protected readonly title = signal('DevExtreme-Training');
   employees = [
-    { id: 1, name: 'John Heart' },
+    { id: 1, name: 'John Marston' },
     { id: 2, name: 'Samantha Bright' },
     { id: 3, name: 'Arthur Morgan' },
     { id: 4, name: 'Robert Regan' },
